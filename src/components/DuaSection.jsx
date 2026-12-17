@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Sparkles, Heart } from 'lucide-react';
 import { GoldDivider, SectionHeader } from './Decorative';
 import ScrollReveal from './ScrollReveal';
@@ -12,14 +12,13 @@ export default function DuaSection() {
   const [blessed, setBlessed] = useState(false);
   const [particles, setParticles] = useState([]);
 
-  const handleSendDua = (e) => {
+  const handleSendDua = () => {
     const newCount = duaCount + 1;
     setDuaCount(newCount);
     localStorage.setItem('wedding_dua_count', String(newCount));
     setBlessed(true);
 
     // Spawn floating blessing particles
-    const rect = e.currentTarget.getBoundingClientRect();
     const newParticles = Array.from({ length: 6 }).map((_, i) => ({
       id: Date.now() + i,
       symbol: i % 2 === 0 ? '🤲' : (i % 3 === 0 ? '✨' : '🤍'),

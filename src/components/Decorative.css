@@ -1,5 +1,5 @@
 /* ============================================================
-   ISLAMIC DECORATIVE ELEMENTS
+   ISLAMIC DECORATIVE ELEMENTS (MOBILE-FIRST REFINED)
    ============================================================ */
 
 /* ── Gold Divider ─────────────────────────────────────────── */
@@ -7,10 +7,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  margin: 1.5rem auto;
+  gap: 0.65rem;
+  margin: clamp(0.9rem, 2.5vw, 1.4rem) auto;
   width: 100%;
-  max-width: 400px;
+  max-width: min(360px, 85%);
 }
 
 .gold-divider-line {
@@ -21,15 +21,61 @@
 
 .gold-divider-ornament {
   color: var(--gold);
-  font-size: 1.1rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
   line-height: 1;
   flex-shrink: 0;
+}
+
+/* ── Section Header ───────────────────────────────────────── */
+.section-header {
+  text-align: center;
+  margin-bottom: clamp(1.25rem, 3.5vw, 2.1rem);
+  padding: 0 0.5rem;
+}
+
+.section-header-arabic {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.4rem, 4.5vw, 2.15rem);
+  color: var(--gold-dark);
+  margin-bottom: 0.2rem;
+  line-height: 1.65;
+}
+
+.section-header-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 5vw, 2.7rem);
+  font-weight: 600;
+  color: var(--emerald);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.section-header-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.68rem, 2vw, 0.86rem);
+  color: var(--text-mid);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+/* ── Islamic Arch Wrapper ─────────────────────────────────── */
+.islamic-arch-wrap {
+  width: min(136px, 34vw);
+  aspect-ratio: 140 / 90;
+  margin: 0 auto 0.4rem;
+}
+
+.islamic-arch-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* ── Ornamental Border ────────────────────────────────────── */
 .ornamental-border {
   position: relative;
-  padding: 2.5rem;
+  padding: clamp(1.4rem, 4vw, 2.5rem);
   border: 1px solid rgba(201,168,76,0.4);
 }
 
@@ -47,29 +93,16 @@
 /* Corner flourishes */
 .corner-tl, .corner-tr, .corner-bl, .corner-br {
   position: absolute;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   color: var(--gold);
   line-height: 1;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 .corner-tl { top: -2px; left: -2px; }
 .corner-tr { top: -2px; right: -2px; transform: scaleX(-1); }
 .corner-bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
 .corner-br { bottom: -2px; right: -2px; transform: scale(-1); }
-
-/* ── Islamic Arch ─────────────────────────────────────────── */
-.islamic-arch {
-  width: 120px;
-  height: 80px;
-  margin: 0 auto 1rem;
-  position: relative;
-}
-
-.islamic-arch svg {
-  width: 100%;
-  height: 100%;
-}
 
 /* ── Crescent & Star ──────────────────────────────────────── */
 .crescent-motif {
@@ -83,8 +116,8 @@
 /* ── Scroll-reveal base ────────────────────────────────────── */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
 .reveal.visible {
@@ -97,4 +130,3 @@
 .reveal-delay-3 { transition-delay: 0.3s; }
 .reveal-delay-4 { transition-delay: 0.4s; }
 .reveal-delay-5 { transition-delay: 0.5s; }
-

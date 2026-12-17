@@ -36,13 +36,13 @@ export default function HeroSection() {
         {/* Bismillah */}
         <div className="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <div className="bismillah-translation">
-          In the name of Allah, the Most Gracious, the Most Merciful
+          In the name of Allah, the Most Gracious, the Most Merciful.
         </div>
 
         <GoldDivider symbol="☪" />
 
         <p className="together-line">
-          Together with our families and the blessings of Allah
+          TOGETHER WITH OUR FAMILIES AND THE BLESSINGS OF ALLAH
         </p>
 
         {/* Islamic arch above names */}

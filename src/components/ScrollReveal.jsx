@@ -12,9 +12,9 @@ export default function ScrollReveal({ children, delay = 0, className = '' }) {
     const el = ref.current;
     if (!el) return;
 
-    // Immediately visible if reduced-motion is preferred
+    // Immediately visible if reduced-motion is preferred or IntersectionObserver unavailable
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) {
+    if (mq.matches || typeof IntersectionObserver === 'undefined') {
       el.classList.add('visible');
       return;
     }
@@ -26,7 +26,7 @@ export default function ScrollReveal({ children, delay = 0, className = '' }) {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
     );
 
     observer.observe(el);
@@ -41,4 +41,3 @@ export default function ScrollReveal({ children, delay = 0, className = '' }) {
     </div>
   );
 }
-

@@ -8,17 +8,19 @@ function pad(n) {
   return String(Math.max(0, n)).padStart(2, '0');
 }
 
-function getTimeLeft(targetISO) {
+function getTimeState(targetISO) {
   const target = new Date(targetISO).getTime();
   const now = Date.now();
   const diff = target - now;
-  if (diff <= 0) return null;
+  if (diff <= 0) {
+    return { timeLeft: null, isPast: diff < -86400000 };
+  }
   const totalSeconds = Math.floor(diff / 1000);
   const days    = Math.floor(totalSeconds / 86400);
   const hours   = Math.floor((totalSeconds % 86400) / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
-  return { days, hours, minutes, seconds };
+  return { timeLeft: { days, hours, minutes, seconds }, isPast: false };
 }
 
 function TimerUnit({ value, label }) {
@@ -53,26 +55,25 @@ function Separator() {
 }
 
 export default function Countdown() {
-  const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(weddingConfig.nikkah.timeISO));
+  const [{ timeLeft, isPast }, setTimeState] = useState(() =>
+    getTimeState(weddingConfig.nikkah.timeISO)
+  );
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTimeLeft(getTimeLeft(weddingConfig.nikkah.timeISO));
+      setTimeState(getTimeState(weddingConfig.nikkah.timeISO));
     }, 1000);
     return () => clearInterval(interval);
   }, []);
 
   const isCompleted = timeLeft === null;
-  const isPast = new Date(weddingConfig.nikkah.timeISO).getTime() < Date.now();
 
   return (
-    <section className="countdown-section" id="countdown" aria-label="Countdown to Nikkah">
+    <section className="countdown-section" id="countdown" aria-label="Countdown to Nikah">
       <ScrollReveal>
-        <div className="countdown-heading">Counting Down To Our Nikkah</div>
+        <div className="countdown-heading">Counting Down To Our Nikah</div>
         <div className="countdown-subheading">
-          {weddingConfig.nikkah.day}, {new Date(weddingConfig.nikkah.date + 'T12:00:00').toLocaleDateString('en-GB', {
-            day: 'numeric', month: 'long', year: 'numeric',
-          })} — {weddingConfig.nikkah.time}
+          {weddingConfig.nikkah.displayDate} • {weddingConfig.nikkah.hijriDate} — {weddingConfig.nikkah.time} IST
         </div>
 
         <GoldDivider symbol="☪" />
@@ -82,8 +83,8 @@ export default function Countdown() {
             <div className="countdown-completed">الحمد لله</div>
             <div className="countdown-completed-sub">
               {isPast
-                ? 'Alhamdulillah, our Nikkah has taken place. May Allah bless our union.'
-                : 'Alhamdulillah, today is our Nikkah!'}
+                ? 'Alhamdulillah, our Nikah has taken place. May Allah bless our union.'
+                : 'Alhamdulillah, today is our Nikah!'}
             </div>
           </div>
         ) : (

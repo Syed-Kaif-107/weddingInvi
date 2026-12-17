@@ -1,0 +1,102 @@
+/* ============================================================
+   FAMILY DETAILS SECTION (MOBILE-FIRST REFINED)
+   ============================================================ */
+
+.family-section {
+  padding: clamp(1.85rem, 5vw, 4.25rem) clamp(0.75rem, 3vw, 1.5rem);
+  text-align: center;
+  position: relative;
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(1rem, 3vw, 1.85rem);
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.family-card {
+  background: linear-gradient(155deg, #fdfaf3 0%, #faf3e1 50%, #f5e8cc 100%);
+  border: 1px solid rgba(201, 168, 76, 0.44);
+  border-radius: 4px;
+  padding: clamp(1.5rem, 4.5vw, 2.4rem) clamp(1rem, 4vw, 2rem);
+  position: relative;
+  box-shadow: 0 10px 34px rgba(44, 24, 16, 0.08), 0 1px 4px rgba(201, 168, 76, 0.14);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.family-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 42px rgba(30, 91, 58, 0.14);
+}
+
+.family-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(201, 168, 76, 0.24);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.family-card-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--gold), var(--emerald), var(--gold), transparent);
+}
+
+.family-role-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: clamp(0.65rem, 1.9vw, 0.74rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.32);
+  padding: 0.28rem 0.85rem;
+  border-radius: 20px;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.family-couple-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 4vw, 1.65rem);
+  font-weight: 600;
+  color: var(--emerald);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.15rem;
+}
+
+.family-parents {
+  font-family: var(--font-heading);
+  font-size: clamp(1.12rem, 3.4vw, 1.42rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.38;
+  margin-bottom: 0.3rem;
+  overflow-wrap: break-word;
+}
+
+.family-location {
+  font-family: var(--font-body);
+  font-size: clamp(0.76rem, 2.2vw, 0.86rem);
+  font-style: italic;
+  color: var(--text-mid);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 640px) {
+  .family-grid {
+    grid-template-columns: 1fr;
+  }
+}

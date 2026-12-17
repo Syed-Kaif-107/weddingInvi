@@ -1,9 +1,9 @@
 /* ============================================================
-   DUA & SACRED BLESSINGS SECTION
+   DUA & SACRED BLESSINGS SECTION (MOBILE-FIRST REFINED)
    ============================================================ */
 
 .dua-section {
-  padding: clamp(2.5rem, 6vw, 5rem) clamp(0.75rem, 3vw, 1.5rem);
+  padding: clamp(1.85rem, 5vw, 4.5rem) clamp(0.75rem, 3vw, 1.5rem);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -14,7 +14,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(1.1rem, 3vw, 1.5rem);
 }
 
 /* ── Quranic Verse Card ─────────────────────────────────────── */
@@ -22,7 +22,7 @@
   background: linear-gradient(150deg, #fdfaf3 0%, #faf3e1 45%, #f5e8cc 100%);
   border: 1px solid rgba(201, 168, 76, 0.45);
   border-radius: 4px;
-  padding: clamp(1.6rem, 5vw, 2.8rem) clamp(1rem, 4vw, 2.2rem);
+  padding: clamp(1.4rem, 4.5vw, 2.6rem) clamp(1rem, 4vw, 2.2rem);
   box-shadow: 0 10px 35px rgba(44, 24, 16, 0.08), 0 1px 3px rgba(201, 168, 76, 0.15);
   position: relative;
   overflow: hidden;
@@ -43,40 +43,40 @@
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-body);
-  font-size: clamp(0.68rem, 2vw, 0.78rem);
-  letter-spacing: 0.16em;
+  font-size: clamp(0.66rem, 2vw, 0.76rem);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--gold-dark);
   background: rgba(201, 168, 76, 0.12);
   border: 1px solid rgba(201, 168, 76, 0.3);
-  padding: 0.35rem 0.85rem;
+  padding: 0.32rem 0.85rem;
   border-radius: 20px;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1rem;
 }
 
 .dua-arabic-verse {
   font-family: var(--font-arabic);
-  font-size: clamp(1.35rem, 4.5vw, 1.95rem);
+  font-size: clamp(1.28rem, 4.6vw, 1.95rem);
   color: var(--emerald-dark);
-  line-height: 1.8;
-  margin-bottom: 1rem;
+  line-height: 1.95;
+  margin-bottom: 0.85rem;
   direction: rtl;
   text-shadow: 0 1px 1px rgba(0,0,0,0.05);
 }
 
 .dua-translation {
   font-family: var(--font-heading);
-  font-size: clamp(1.02rem, 2.8vw, 1.25rem);
+  font-size: clamp(1rem, 2.9vw, 1.24rem);
   font-style: italic;
   color: var(--text-mid);
-  line-height: 1.6;
+  line-height: 1.55;
   max-width: 560px;
-  margin: 0 auto 0.75rem;
+  margin: 0 auto 0.65rem;
 }
 
 .dua-reference {
   font-family: var(--font-body);
-  font-size: clamp(0.7rem, 2vw, 0.8rem);
+  font-size: clamp(0.68rem, 2vw, 0.8rem);
   color: var(--gold-dark);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -86,9 +86,9 @@
 /* ── Prophet's Wedding Dua Card ─────────────────────────────── */
 .sunnah-dua-card {
   background: linear-gradient(135deg, var(--emerald-dark) 0%, #17482d 50%, var(--emerald) 100%);
-  border: 1px solid rgba(201, 168, 76, 0.4);
+  border: 1px solid rgba(201, 168, 76, 0.42);
   border-radius: 4px;
-  padding: clamp(1.8rem, 5vw, 2.8rem) clamp(1rem, 4vw, 2.2rem);
+  padding: clamp(1.5rem, 4.5vw, 2.6rem) clamp(1rem, 4vw, 2.2rem);
   box-shadow: 0 12px 40px rgba(15, 51, 32, 0.25);
   color: var(--ivory);
   position: relative;
@@ -106,29 +106,30 @@
 
 .sunnah-dua-arabic {
   font-family: var(--font-arabic);
-  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  font-size: clamp(1.4rem, 5vw, 2.25rem);
   color: var(--champagne);
-  line-height: 1.7;
-  margin-bottom: 0.75rem;
+  line-height: 1.85;
+  margin-bottom: 0.65rem;
   direction: rtl;
   text-shadow: 0 2px 10px rgba(0,0,0,0.3);
 }
 
 .sunnah-dua-transliteration {
   font-family: var(--font-body);
-  font-size: clamp(0.75rem, 2.2vw, 0.88rem);
+  font-size: clamp(0.74rem, 2.2vw, 0.88rem);
   color: var(--gold-light);
   font-style: italic;
-  margin-bottom: 0.6rem;
-  letter-spacing: 0.04em;
+  margin-bottom: 0.55rem;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
 }
 
 .sunnah-dua-meaning {
   font-family: var(--font-heading);
-  font-size: clamp(1rem, 2.8vw, 1.25rem);
+  font-size: clamp(1rem, 2.9vw, 1.24rem);
   color: var(--ivory);
   line-height: 1.5;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 
 /* ── Interactive Blessing Button ────────────────────────────── */
@@ -137,7 +138,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.8rem;
   z-index: 2;
 }
 
@@ -146,13 +147,15 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+  min-height: 48px;
+  min-width: min(260px, 85%);
   background: linear-gradient(135deg, #d4a843 0%, #c9a84c 50%, #9e781c 100%);
   color: #2c1810;
   border: 1px solid rgba(255, 235, 175, 0.6);
   border-radius: 30px;
-  padding: clamp(0.75rem, 2.5vw, 0.95rem) clamp(1.6rem, 5vw, 2.5rem);
+  padding: 0.82rem 1.8rem;
   font-family: var(--font-body);
-  font-size: clamp(0.82rem, 2.2vw, 0.92rem);
+  font-size: clamp(0.8rem, 2.3vw, 0.9rem);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -176,8 +179,8 @@
   font-family: var(--font-body);
   font-size: clamp(0.72rem, 2vw, 0.82rem);
   color: var(--champagne);
-  opacity: 0.9;
-  letter-spacing: 0.06em;
+  opacity: 0.92;
+  letter-spacing: 0.05em;
 }
 
 .bless-toast {
@@ -185,15 +188,18 @@
   color: var(--emerald-dark);
   border: 1px solid var(--gold);
   border-radius: 24px;
-  padding: 0.5rem 1.2rem;
+  padding: 0.55rem 1.1rem;
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: clamp(0.75rem, 2.2vw, 0.82rem);
   font-weight: 500;
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   box-shadow: 0 6px 20px rgba(0,0,0,0.15);
   animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  max-width: 100%;
 }
 
 @keyframes popIn {
@@ -220,4 +226,3 @@
     opacity: 0;
   }
 }
-

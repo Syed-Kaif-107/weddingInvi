@@ -5,45 +5,71 @@
 
 export const weddingConfig = {
   // ─── Couple ────────────────────────────────────────────────
-  coupleInitials: "A & S",
+  coupleInitials: "S & A",
   groom: {
-    name: "Ahmad Kareem",
-    occupation: "Software Engineer",
+    name: "Mohammed Sohail",
+    occupation: "MBA",
   },
   bride: {
-    name: "Sara Fatima",
-    occupation: "Medical Doctor",
+    name: "Dr. Afshan",
+    occupation: "BDS",
   },
 
   // ─── Families ──────────────────────────────────────────────
-  groomFamily: "Mr. & Mrs. Kareem Abdullah",
-  brideFamily: "Mr. & Mrs. Fatima Hassan",
+  groomFamily: {
+    label: "Groom's Family",
+    parents: "Mrs. & Mr. Mohammed Sayeed H. Inamdar",
+    location: "Of Vijayapur",
+  },
+  brideFamily: {
+    label: "Bride's Family",
+    parents: "D/o Janab Mukhtar Khajasab Rozindar",
+    location: "Of Vijayapur",
+  },
 
   // ─── Invitation Message ────────────────────────────────────
   invitationMessage:
-    "With immense joy and gratitude to Almighty Allah, we invite you to join us as we begin a beautiful new chapter of our lives. Your presence and duas will make our special day even more memorable.",
+    "With immense joy and gratitude to Almighty Allah, we invite you to join us as we celebrate the Nikah and begin a beautiful new chapter of our lives.",
 
-  // ─── Nikkah Ceremony ───────────────────────────────────────
+  // ─── Nikah Ceremony ────────────────────────────────────────
   nikkah: {
-    date: "2027-03-15",           // YYYY-MM-DD
-    day: "Sunday",
+    title: "The Nikah Ceremony",
+    subtitle: "✦ Sacred Union ✦",
+    date: "2026-12-31",                // YYYY-MM-DD
+    displayDate: "Thursday, 31 December 2026",
+    hijriDate: "22nd Rajjab 1448 Hijri",
+    day: "Thursday",
     time: "11:00 AM",
-    timeISO: "2027-03-15T11:00:00", // Used for countdown (local time)
-    venue: "Al-Noor Grand Mosque & Banquet Hall",
-    address: "123 Crescent Boulevard, Al-Noor District, Hyderabad, 500001",
+    timeISO: "2026-12-31T11:00:00+05:30", // 31 Dec 2026, 11:00 AM IST
+    venue: "MASJID-E-UMAR FAROOQ (R.A.)",
+    address: "Ahmed Colony, Behind Horti Building, Bagalkot Road, Vijayapur.",
     mapsLink:
-      "https://www.google.com/maps/search/?api=1&query=Hyderabad+Mosque+Banquet+Hall",
+      "https://www.google.com/maps/search/?api=1&query=Masjid-E-Umar+Farooq+Ahmed+Colony+Bagalkot+Road+Vijayapur",
   },
 
-  // ─── Reception ─────────────────────────────────────────────
-  reception: {
-    date: "2027-03-15",
-    day: "Sunday",
-    time: "7:00 PM",
-    venue: "The Royal Garden Pavilion",
-    address: "456 Heritage Lane, Banjara Hills, Hyderabad, 500034",
+  // ─── Valima Ceremony ───────────────────────────────────────
+  valima: {
+    title: "The Valima Ceremony",
+    subtitle: "✦ Celebration & Walima Feast ✦",
+    date: "2026-12-31",
+    displayDate: "Thursday, 31 December 2026",
+    hijriDate: "22nd Rajjab 1448 Hijri",
+    day: "Thursday",
+    time: "1:00 PM",
+    venue: "STAR FUNCTION HALL",
+    address: "Opp. SECAB Luqman Unani Medical College, Naubag Road, Vijayapur.",
     mapsLink:
-      "https://www.google.com/maps/search/?api=1&query=Royal+Garden+Pavilion+Banjara+Hills+Hyderabad",
+      "https://www.google.com/maps/search/?api=1&query=Star+Function+Hall+Naubag+Road+Vijayapur",
+  },
+
+  // ─── Family Compliments & Closing Prayer ───────────────────
+  compliments: {
+    heading: "WITH BEST COMPLIMENTS FROM",
+    family: "INAMDAR FAMILY",
+    subfamily: "RELATIVES & FRIENDS",
+    prayer:
+      "May ALLAH guide this couple to the best of understanding, love, success, happiness, prosperity and righteous path.",
+    ameen: "Aameen.",
   },
 
   // ─── Theme Colors (CSS custom properties) ──────────────────
@@ -63,4 +89,3 @@ export const weddingConfig = {
     textLight: "#8B6914",
   },
 };
-

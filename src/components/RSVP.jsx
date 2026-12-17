@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Heart, Check } from 'lucide-react';
-import { GoldDivider, SectionHeader } from './Decorative';
+import { Check } from 'lucide-react';
+import { SectionHeader } from './Decorative';
 import ScrollReveal from './ScrollReveal';
 import './RSVP.css';
 

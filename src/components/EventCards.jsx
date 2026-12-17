@@ -1,22 +1,22 @@
-import { Calendar, Clock, MapPin, ExternalLink } from 'lucide-react';
+import { Calendar, Clock, MapPin, ExternalLink, MoonStar } from 'lucide-react';
 import { weddingConfig } from '../weddingConfig';
 import { GoldDivider, SectionHeader } from './Decorative';
 import ScrollReveal from './ScrollReveal';
 import './EventCards.css';
 
 function EventCard({ type, data }) {
-  const isNikkah = type === 'nikkah';
+  const isNikah = type === 'nikah';
 
   return (
-    <div className={`event-card event-card--${isNikkah ? 'nikkah' : 'reception'}`}>
+    <div className={`event-card event-card--${isNikah ? 'nikkah' : 'reception'}`}>
       <div className="event-card-heading">
-        {isNikkah ? 'The Nikkah Ceremony' : 'Wedding Reception'}
+        {data.title}
       </div>
       <div className="event-card-subheading">
-        {isNikkah ? '✦ Sacred Union ✦' : '✦ Celebration & Walima ✦'}
+        {data.subtitle}
       </div>
 
-      <GoldDivider symbol={isNikkah ? '☪' : '✦'} />
+      <GoldDivider symbol={isNikah ? '☪' : '✦'} />
 
       <ul className="event-details">
         {/* Date */}
@@ -25,12 +25,21 @@ function EventCard({ type, data }) {
           <div className="event-detail-content">
             <div className="event-detail-label">Date</div>
             <div className="event-detail-value">
-              {data.day}, {new Date(data.date + 'T12:00:00').toLocaleDateString('en-GB', {
-                day: 'numeric', month: 'long', year: 'numeric'
-              })}
+              {data.displayDate}
             </div>
           </div>
         </li>
+
+        {/* Hijri Date */}
+        {data.hijriDate && (
+          <li className="event-detail-item">
+            <MoonStar className="event-detail-icon" aria-hidden="true" />
+            <div className="event-detail-content">
+              <div className="event-detail-label">Islamic Date</div>
+              <div className="event-detail-value">{data.hijriDate}</div>
+            </div>
+          </li>
+        )}
 
         {/* Time */}
         <li className="event-detail-item">
@@ -47,7 +56,7 @@ function EventCard({ type, data }) {
           <div className="event-detail-content">
             <div className="event-detail-label">Venue</div>
             <div className="event-detail-value venue-name">{data.venue}</div>
-            <div className="event-detail-value" style={{ fontSize: '0.85rem', color: 'var(--text-mid)', marginTop: '0.2rem' }}>
+            <div className="event-detail-value" style={{ fontSize: '0.88rem', color: 'var(--text-mid)', marginTop: '0.2rem' }}>
               {data.address}
             </div>
           </div>
@@ -58,11 +67,11 @@ function EventCard({ type, data }) {
         href={data.mapsLink}
         target="_blank"
         rel="noopener noreferrer"
-        className={`maps-btn${isNikkah ? '' : ' maps-btn--gold'}`}
-        aria-label={`View ${isNikkah ? 'Nikkah' : 'Reception'} location on Google Maps`}
+        className={`maps-btn${isNikah ? '' : ' maps-btn--gold'}`}
+        aria-label={`View ${isNikah ? 'Nikah' : 'Valima'} location on Google Maps`}
       >
         <MapPin size={14} aria-hidden="true" />
-        {isNikkah ? 'View Nikkah Location' : 'View Reception Location'}
+        {isNikah ? 'View Nikah Location' : 'View Valima Location'}
         <ExternalLink size={13} aria-hidden="true" />
       </a>
     </div>
@@ -74,20 +83,19 @@ export default function EventCards() {
     <section className="events-section" id="events" aria-label="Event Details">
       <ScrollReveal>
         <SectionHeader
-          english="Our Special Day"
+          english="Wedding Ceremonies"
           subtitle="All the details you need"
         />
       </ScrollReveal>
 
       <div className="events-grid">
         <ScrollReveal delay={0.1}>
-          <EventCard type="nikkah" data={weddingConfig.nikkah} />
+          <EventCard type="nikah" data={weddingConfig.nikkah} />
         </ScrollReveal>
         <ScrollReveal delay={0.2}>
-          <EventCard type="reception" data={weddingConfig.reception} />
+          <EventCard type="valima" data={weddingConfig.valima} />
         </ScrollReveal>
       </div>
     </section>
   );
 }
-

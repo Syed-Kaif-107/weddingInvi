@@ -12,9 +12,9 @@ export function GoldDivider({ symbol = '✦' }) {
 }
 
 /* ── Islamic arch SVG ──────────────────────────────────────── */
-export function IslamicArch({ color = '#C9A84C', width = 140, height = 90 }) {
+export function IslamicArch({ color = '#C9A84C' }) {
   return (
-    <div style={{ width, height, margin: '0 auto' }} aria-hidden="true">
+    <div className="islamic-arch-wrap" aria-hidden="true">
       <svg viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Arch pillars */}
         <rect x="5" y="60" width="10" height="30" rx="1" fill={color} opacity="0.7"/>
@@ -82,41 +82,10 @@ export function CrescentStar() {
 /* ── Section header with Islamic styling ────────────────────── */
 export function SectionHeader({ arabic, english, subtitle }) {
   return (
-    <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-      {arabic && (
-        <div style={{
-          fontFamily: 'var(--font-arabic)',
-          fontSize: 'clamp(1.5rem, 4vw, 2.2rem)',
-          color: 'var(--gold-dark)',
-          marginBottom: '0.25rem',
-          lineHeight: 1.6,
-        }}>
-          {arabic}
-        </div>
-      )}
-      <h2 style={{
-        fontFamily: 'var(--font-heading)',
-        fontSize: 'clamp(1.6rem, 4.5vw, 2.8rem)',
-        fontWeight: 600,
-        color: 'var(--emerald)',
-        letterSpacing: '0.03em',
-        lineHeight: 1.2,
-        marginBottom: subtitle ? '0.5rem' : 0,
-      }}>
-        {english}
-      </h2>
-      {subtitle && (
-        <p style={{
-          fontFamily: 'var(--font-body)',
-          fontSize: 'clamp(0.8rem, 2vw, 0.95rem)',
-          color: 'var(--text-mid)',
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
-        }}>
-          {subtitle}
-        </p>
-      )}
+    <div className="section-header">
+      {arabic && <div className="section-header-arabic">{arabic}</div>}
+      <h2 className="section-header-title">{english}</h2>
+      {subtitle && <p className="section-header-subtitle">{subtitle}</p>}
     </div>
   );
 }
-

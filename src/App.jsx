@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import EnvelopeScreen from './components/EnvelopeScreen';
 import HeroSection from './components/HeroSection';
+import FamilySection from './components/FamilySection';
 import EventCards from './components/EventCards';
 import Countdown from './components/Countdown';
 import DuaSection from './components/DuaSection';
@@ -41,7 +42,9 @@ export default function App() {
         aria-label="Wedding Invitation"
         aria-hidden={!opened}
       >
-        <HeroSection />
+        {opened ? <HeroSection key="opened" /> : <HeroSection key="closed" />}
+        <div className="section-sep" />
+        <FamilySection />
         <div className="section-sep" />
         <EventCards />
         <Countdown />
