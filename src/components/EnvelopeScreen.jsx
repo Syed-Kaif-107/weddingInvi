@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { MoonStar } from 'lucide-react';
 import { weddingConfig } from '../weddingConfig';
 import './EnvelopeScreen.css';
 
@@ -190,7 +191,7 @@ export default function EnvelopeScreen({ onOpen }) {
               <div className="wax-inner-core">
                 <div className="wax-ring-filigree" />
                 <span className="wax-initials">{weddingConfig.coupleInitials}</span>
-                <span className="wax-star-bottom">☪</span>
+                <MoonStar className="wax-star-bottom" size={12} strokeWidth={1.8} aria-hidden="true" />
               </div>
             </div>
           </div>

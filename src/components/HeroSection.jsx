@@ -1,3 +1,4 @@
+import { MoonStar } from 'lucide-react';
 import { weddingConfig } from '../weddingConfig';
 import { GoldDivider, IslamicArch } from './Decorative';
 import ScrollReveal from './ScrollReveal';
@@ -39,7 +40,7 @@ export default function HeroSection() {
           In the name of Allah, the Most Gracious, the Most Merciful.
         </div>
 
-        <GoldDivider symbol="☪" />
+        <GoldDivider symbol={<MoonStar size={20} strokeWidth={1.5} aria-hidden="true" />} />
 
         <p className="together-line">
           TOGETHER WITH OUR FAMILIES AND THE BLESSINGS OF ALLAH

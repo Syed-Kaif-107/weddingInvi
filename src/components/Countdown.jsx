@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { MoonStar } from 'lucide-react';
 import { weddingConfig } from '../weddingConfig';
 import { GoldDivider } from './Decorative';
 import ScrollReveal from './ScrollReveal';
@@ -76,7 +77,7 @@ export default function Countdown() {
           {weddingConfig.nikkah.displayDate} • {weddingConfig.nikkah.hijriDate} — {weddingConfig.nikkah.time} IST
         </div>
 
-        <GoldDivider symbol="☪" />
+        <GoldDivider symbol={<MoonStar size={20} strokeWidth={1.5} aria-hidden="true" />} />
 
         {isCompleted ? (
           <div>

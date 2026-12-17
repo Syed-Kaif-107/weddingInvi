@@ -1,3 +1,4 @@
+import { MoonStar } from 'lucide-react';
 import { weddingConfig } from '../weddingConfig';
 import { GoldDivider, SectionHeader } from './Decorative';
 import ScrollReveal from './ScrollReveal';
@@ -23,7 +24,7 @@ export default function FamilySection() {
             <div className="family-card-top-bar" />
             <span className="family-role-tag">{groomFamily.label}</span>
             <div className="family-couple-name">{groom.name}</div>
-            <GoldDivider symbol="☪" />
+            <GoldDivider symbol={<MoonStar size={20} strokeWidth={1.5} aria-hidden="true" />} />
             <div className="family-parents">{groomFamily.parents}</div>
             <div className="family-location">{groomFamily.location}</div>
           </div>

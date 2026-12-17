@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles, Heart } from 'lucide-react';
+import { Sparkles, Heart, MoonStar } from 'lucide-react';
 import { GoldDivider, SectionHeader } from './Decorative';
 import ScrollReveal from './ScrollReveal';
 import './DuaSection.css';
@@ -80,7 +80,7 @@ export default function DuaSection() {
               “May Allah bless you, shower His blessings upon you, and unite you both in goodness.”
             </div>
 
-            <GoldDivider symbol="☪" />
+            <GoldDivider symbol={<MoonStar size={20} strokeWidth={1.5} aria-hidden="true" />} />
 
             {/* Interactive Dua Button */}
             <div className="bless-action-container">

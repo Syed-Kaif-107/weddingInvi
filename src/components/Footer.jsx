@@ -1,4 +1,4 @@
-import { Download, RotateCcw } from 'lucide-react';
+import { Download, RotateCcw, MoonStar } from 'lucide-react';
 import { weddingConfig } from '../weddingConfig';
 import { GoldDivider } from './Decorative';
 import ScrollReveal from './ScrollReveal';
@@ -59,7 +59,7 @@ export default function Footer({ onReopen }) {
             <div className="compliments-family">{compliments.family}</div>
             <div className="compliments-subfamily">{compliments.subfamily}</div>
 
-            <GoldDivider symbol="☪" />
+            <GoldDivider symbol={<MoonStar size={20} strokeWidth={1.5} aria-hidden="true" />} />
 
             <div className="closing-arabic">حضوركم وأدعيتكم هي أعظم هدية</div>
             <div className="closing-english">
@@ -95,7 +95,9 @@ export default function Footer({ onReopen }) {
       {/* Footer */}
       <footer>
         <div className="footer-initials">{coupleInitials}</div>
-        <span className="footer-crescent" aria-hidden="true">☪</span>
+        <span className="footer-crescent" aria-hidden="true">
+          <MoonStar size={22} strokeWidth={1.5} />
+        </span>
         <div className="footer-text">Made with love and duas</div>
         <GoldDivider />
         <div className="footer-text" style={{ marginTop: '0.5rem', opacity: 0.7 }}>

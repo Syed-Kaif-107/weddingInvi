@@ -195,8 +195,9 @@ footer {
 }
 
 .footer-crescent {
-  font-size: 1.3rem;
   color: var(--gold);
-  margin: 0.35rem 0;
-  display: block;
+  margin: 0.45rem auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }

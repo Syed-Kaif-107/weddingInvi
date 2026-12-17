@@ -24,6 +24,9 @@
   font-size: clamp(0.95rem, 2.5vw, 1.1rem);
   line-height: 1;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ── Section Header ───────────────────────────────────────── */

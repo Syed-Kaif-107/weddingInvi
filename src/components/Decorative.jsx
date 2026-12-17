@@ -1,3 +1,4 @@
+import { MoonStar } from 'lucide-react';
 import './Decorative.css';
 
 /* ── Gold Divider with ornamental center ─────────────────── */
@@ -74,7 +75,7 @@ export function GeometricBorder({ children, className = '' }) {
 export function CrescentStar() {
   return (
     <span className="crescent-motif" aria-hidden="true">
-      ☪
+      <MoonStar size={18} strokeWidth={1.5} />
     </span>
   );
 }
